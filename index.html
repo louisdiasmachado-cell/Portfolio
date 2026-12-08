@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#650d1b">
+  <meta name="description" content="Portfólio jornalístico de Luís Whatley Machado.">
+  <title>Luís Whatley Machado | Portfólio Jornalístico</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --wine: #650d1b;
+      --wine-dark: #460812;
+      --paper: #fff;
+      --canvas: #f7f4f2;
+      --ink: #241d1e;
+      --muted: #574e4f;
+      --line: #e6d9da;
+      --focus: #a83b4b;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--wine);
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover {
+      color: var(--wine-dark);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    .site-header {
+      background: var(--wine);
+      color: var(--paper);
+    }
+
+    .header-inner,
+    main,
+    .footer-inner {
+      width: min(1120px, calc(100% - 3rem));
+      margin-inline: auto;
+    }
+
+    .header-inner {
+      min-height: 102px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-block: 1.1rem;
+    }
+
+    .identity {
+      min-width: 0;
+    }
+
+    .identity h1 {
+      margin: 0;
+      color: var(--paper);
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+    }
+
+    .identity p {
+      margin: 0.35rem 0 0;
+      color: #fff0f1;
+      font-size: 1rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid #f4dfe2;
+      border-radius: 0.35rem;
+      padding: 0.55rem 0.8rem;
+      background: transparent;
+      color: var(--paper);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .site-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.2rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .site-nav a {
+      display: inline-block;
+      padding-block: 0.35rem;
+      color: var(--paper);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+
+    main {
+      padding-block: 2.5rem 4rem;
+    }
+
+    section {
+      margin-top: 2.5rem;
+    }
+
+    section:first-child {
+      margin-top: 0;
+    }
+
+    .section-heading {
+      margin: 0 0 1.2rem;
+      color: var(--wine);
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      line-height: 1.2;
+    }
+
+    .about-panel {
+      max-width: 850px;
+      padding: clamp(1.25rem, 4vw, 2.2rem);
+      border-left: 5px solid var(--wine);
+      background: var(--paper);
+      box-shadow: 0 8px 26px rgb(52 14 20 / 6%);
+    }
+
+    .about-panel p {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .work-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      background: var(--paper);
+      box-shadow: 0 8px 24px rgb(52 14 20 / 5%);
+    }
+
+    .work-card img {
+      display: block;
+      width: 100%;
+      height: 245px;
+      background: #e8e1df;
+      object-fit: cover;
+    }
+
+    .work-copy {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.35rem 1.45rem 1.5rem;
+    }
+
+    .work-copy h3 {
+      margin: 0 0 0.65rem;
+      color: var(--wine-dark);
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .work-copy p {
+      margin: 0 0 1.1rem;
+      color: var(--muted);
+    }
+
+    .work-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0;
+      font-weight: 700;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills-list li {
+      border: 1px solid #cfaeb2;
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      background: var(--paper);
+      color: var(--wine-dark);
+      font-weight: 700;
+    }
+
+    .contact-panel {
+      padding: 1.4rem 1.6rem;
+      border-radius: 0.4rem;
+      background: var(--wine);
+      color: var(--paper);
+    }
+
+    .contact-panel p {
+      margin: 0;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .footer-inner {
+      padding-block: 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    @media (max-width: 760px) {
+      .header-inner,
+      main,
+      .footer-inner {
+        width: min(100% - 2rem, 620px);
+      }
+
+      .header-inner {
+        min-height: auto;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 0.8rem 1rem;
+        padding-block: 1rem;
+      }
+
+      .identity {
+        flex: 1 1 220px;
+      }
+
+      .menu-toggle {
+        display: inline-block;
+        margin-top: 0.15rem;
+      }
+
+      .site-nav {
+        display: none;
+        flex-basis: 100%;
+      }
+
+      .site-nav.is-open {
+        display: block;
+      }
+
+      .site-nav ul {
+        display: grid;
+        gap: 0;
+        padding-top: 0.4rem;
+        border-top: 1px solid rgb(255 255 255 / 35%);
+      }
+
+      .site-nav a {
+        display: block;
+        padding-block: 0.55rem;
+      }
+
+      main {
+        padding-block: 1.8rem 3rem;
+      }
+
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .work-card img {
+        height: clamp(190px, 55vw, 300px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="identity">
+        <h1>Luís Whatley Machado</h1>
+        <p>Jornalista | Repórter Multimídia, Investigativo e de Dados</p>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#trabalhos">Trabalhos</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="sobre" aria-labelledby="sobre-heading">
+      <h2 class="section-heading" id="sobre-heading">Sobre</h2>
+      <div class="about-panel">
+        <p>Estudante de Jornalismo na ESPM-SP, sou apaixonado por análises profundas, geopolítica, cultura e esportes. Gosto de investigar temas com rigor, compreender o contexto histórico por trás dos fatos e transformar assuntos complexos em reportagens multimídia e embasadas em dados que superem coberturas superficiais. Tenho experiência em redações experimentais, rádio, vídeo e jornalismo investigativo, unindo repertório analítico e experimentação de formatos.</p>
+      </div>
+    </section>
+
+    <section id="trabalhos" aria-labelledby="trabalhos-heading">
+      <h2 class="section-heading" id="trabalhos-heading">Trabalhos</h2>
+      <div class="work-grid">
+        <article class="work-card">
+          <img src="https://c-p.rmcdn.net/65246274a0d3c400448c4361/5979427/Screenshot-a98dc609-bc04-4290-ba96-ec03bcb7e87c_readyscr_1024.jpg" alt="Captura/ilustração da reportagem e do mapa interativo das obras da COP-30 em Belém (Revista Plural)." loading="lazy">
+          <div class="work-copy">
+            <h3>Belém em construção: como as obras da COP-30 podem transformar a capital da Amazônia</h3>
+            <p>Reportagem investigativa sobre as obras realizadas em Belém para receber a COP-30, acompanhada de mapa interativo sobre as transformações urbanas da cidade (Revista Plural – Edição 28).</p>
+            <a class="work-link" href="https://revistaplural.espm.edu.br/edicao28/8/" target="_blank" rel="noopener noreferrer">Ler reportagem <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <img src="https://newr7-r7-prod.web.arc-cdn.net/resizer/v2/RMOFJJQEZNEQPDPK4RNFHC72EQ.png?auth=9cd38ee8a8a9a866e1a5209666459ad52e5a2a0531c4223a2d0c6ff1d11d7fb2&amp;width=1800&amp;height=828" alt="Fotografia de arquivo da reportagem (Alice Maatouk na cozinha / casamento de Alice e Halim Maatouk no Brasil, publicada no R7 Estúdio)." loading="lazy">
+          <div class="work-copy">
+            <h3>Um Líbano chamado Brasil</h3>
+            <p>Reportagem multimídia sobre a imigração libanesa no Brasil e o legado cultural e gastronômico da maior comunidade libanesa fora do Oriente Médio (Portal R7 / R7 Estúdio).</p>
+            <a class="work-link" href="https://www.r7.com/estudio/um-libano-chamado-brasil-13082026/" target="_blank" rel="noopener noreferrer">Ler reportagem <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <img src="Prova Individual I - Luís Whatley Machado.png" alt="Sede da OFC em Auckland (Shane Wenzlick / phototek.nz)." loading="lazy">
+          <div class="work-copy">
+            <h3>Histórico de resultados da OFC mostra disparidades grandes que explicam o futuro da região</h3>
+            <p>Reportagem de jornalismo de dados com visualização interativa no Flourish sobre a hegemonia histórica da Austrália e o protagonismo da Nova Zelândia na Oceania rumo à Copa do Mundo de 2026.</p>
+            <a class="work-link" href="https://public.flourish.studio/visualisation/30946255/" target="_blank" rel="noopener noreferrer">Ver visualização <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <img src="Estudo de Caso .png" alt="Foto de Guilherme Santos (Sul21.com.br)." loading="lazy">
+          <div class="work-copy">
+            <h3>Trabalho 4 — Segurança pública se torna tema de debate na política e na esfera pública</h3>
+            <p>Reportagem analítica baseada no Anuário Brasileiro de Segurança Pública 2026 sobre roubo e furto de celulares, subnotificação e políticas como o Celular Seguro.</p>
+            <a class="work-link" href="Estudo%20de%20Caso_.docx">Documento 'Estudo de Caso'</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="habilidades" aria-labelledby="habilidades-heading">
+      <h2 class="section-heading" id="habilidades-heading">Habilidades</h2>
+      <ul class="skills-list">
+        <li>Jornalismo investigativo</li>
+        <li>Jornalismo de dados</li>
+        <li>Reportagens multimídia</li>
+        <li>Rádio</li>
+        <li>Vídeo</li>
+        <li>Repertório analítico</li>
+        <li>Experimentação de formatos</li>
+      </ul>
+    </section>
+
+    <section id="contato" aria-labelledby="contato-heading">
+      <h2 class="section-heading" id="contato-heading">Contato</h2>
+      <div class="contact-panel">
+        <p>Os dados de contato não foram informados.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Luís Whatley Machado</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const siteNav = document.querySelector("#site-nav");
+
+    menuButton.addEventListener("click", () => {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      siteNav.classList.toggle("is-open", !isExpanded);
+    });
+
+    siteNav.addEventListener("click", (event) => {
+      if (event.target instanceof HTMLAnchorElement) {
+        menuButton.setAttribute("aria-expanded", "false");
+        siteNav.classList.remove("is-open");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        menuButton.setAttribute("aria-expanded", "false");
+        siteNav.classList.remove("is-open");
+      }
+    });
+  </script>
+</body>
+</html>
